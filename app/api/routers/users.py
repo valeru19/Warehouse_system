@@ -15,10 +15,9 @@ from app.api.deps import (
     http_exc_from_value_error,
     rate_limit_dependencies,
 )
-from app.core.exceptions import NotFoundException
 from app.api.dto.user import MePatchRequest, UserResponse
 from app.api.services.user_service import UserService
-
+from app.core.exceptions import NotFoundException
 
 router = APIRouter(dependencies=[*rate_limit_dependencies()])
 

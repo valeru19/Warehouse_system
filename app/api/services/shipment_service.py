@@ -15,10 +15,10 @@ from datetime import UTC, datetime
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.dto.shipment import ShipmentCreate, ShipmentUpdate
 from app.core.exceptions import NotFoundException
 from app.models.enums import ShipmentStatus
 from app.models.shipment import Shipment
-from app.api.dto.shipment import ShipmentCreate, ShipmentUpdate
 from app.repositories.product_repository import ProductRepository
 from app.repositories.shipment_item_repository import ShipmentItemRepository
 from app.repositories.shipment_repository import ShipmentRepository
@@ -100,13 +100,12 @@ class ShipmentService:
         patch = payload.model_dump(exclude_unset=True)
         status_in = patch.pop("status", None)
 
-        if "recipient" in patch:
-            if ship.status not in (ShipmentStatus.draft, ShipmentStatus.confirmed):
-                raise ValueError("recipient_only_when_editable")
+        editable = ship.status in (ShipmentStatus.draft, ShipmentStatus.confirmed)
+        if "recipient" in patch and not editable:
+            raise ValueError("recipient_only_when_editable")
 
-        if "planned_shipment_at" in patch:
-            if ship.status not in (ShipmentStatus.draft, ShipmentStatus.confirmed):
-                raise ValueError("planned_only_when_editable")
+        if "planned_shipment_at" in patch and not editable:
+            raise ValueError("planned_only_when_editable")
 
         if status_in is not None:
             if status_in == ShipmentStatus.shipped:

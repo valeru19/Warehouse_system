@@ -17,7 +17,8 @@ PK в моделях после ``app.core.orm_base.Base`` — это целое
 """
 from typing import Any, Generic, TypeVar
 
-from sqlalchemy import delete, func, inspect as sqlalchemy_inspect, or_, select, update
+from sqlalchemy import delete, func, or_, select, update
+from sqlalchemy import inspect as sqlalchemy_inspect
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -290,7 +291,7 @@ class BaseRepository(Generic[T]):
 
             if isinstance(value, (list, tuple, set)):
                 if len(value) == 1:
-                    stmt = stmt.where(field == list(value)[0])
+                    stmt = stmt.where(field == next(iter(value)))
                 else:
                     stmt = stmt.where(field.in_(value))
             else:

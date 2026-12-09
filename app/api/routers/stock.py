@@ -9,10 +9,9 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.api.deps import CurrentUser, get_stock_service, rate_limit_dependencies, require_reader
-from app.core.exceptions import NotFoundException
 from app.api.dto.stock import StockResponse
 from app.api.services.stock_service import StockService
-
+from app.core.exceptions import NotFoundException
 
 router = APIRouter(
     dependencies=[Depends(require_reader), *rate_limit_dependencies()],

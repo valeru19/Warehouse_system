@@ -1,6 +1,6 @@
 from typing import Any
 
-from sqlalchemy import Boolean, JSON, String, Text
+from sqlalchemy import JSON, Boolean, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.orm_base import Base

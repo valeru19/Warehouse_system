@@ -12,8 +12,7 @@ from fastapi import FastAPI
 from app.core.bootstrap_admin import apply_bootstrap_admin
 from app.core.config import get_settings
 from app.storage.runtime import configure_orm, dispose_orm
-from app.storage.session import create_engine
-from app.storage.session import create_session_maker
+from app.storage.session import create_engine, create_session_maker
 
 
 def lifespan_factory(dishka_container: AsyncContainer):

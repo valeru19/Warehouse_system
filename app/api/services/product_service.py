@@ -9,10 +9,10 @@
 """
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.dto.product import ProductCreate, ProductUpdate
 from app.core.exceptions import NotFoundException
 from app.models.product import Product
 from app.repositories.product_repository import ProductRepository
-from app.api.dto.product import ProductCreate, ProductUpdate
 
 
 class ProductService:

@@ -16,10 +16,13 @@ from app.api.deps import (
     rate_limit_dependencies,
     require_reader,
 )
-from app.core.exceptions import NotFoundException
-from app.api.dto.category import ProductCategoryCreate, ProductCategoryResponse, ProductCategoryUpdate
+from app.api.dto.category import (
+    ProductCategoryCreate,
+    ProductCategoryResponse,
+    ProductCategoryUpdate,
+)
 from app.api.services.category_service import CategoryService
-
+from app.core.exceptions import NotFoundException
 
 router = APIRouter(
     dependencies=[Depends(require_reader), *rate_limit_dependencies()],

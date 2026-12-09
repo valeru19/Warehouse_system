@@ -15,11 +15,11 @@
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.dto.reports import LowStockAlert, StockLogResponse, StockSummaryRow
 from app.models.product import Product
 from app.models.stock import Stock
 from app.models.stock_log import StockLog
 from app.models.warehouse import Warehouse
-from app.api.dto.reports import LowStockAlert, StockLogResponse, StockSummaryRow
 
 from .stock_service import aggregated_totals_by_product
 

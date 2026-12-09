@@ -16,10 +16,9 @@ from app.api.deps import (
     rate_limit_dependencies,
     require_reader,
 )
-from app.core.exceptions import NotFoundException
 from app.api.dto.supplier import SupplierCreate, SupplierResponse, SupplierUpdate
 from app.api.services.supplier_service import SupplierService
-
+from app.core.exceptions import NotFoundException
 
 router = APIRouter(
     dependencies=[Depends(require_reader), *rate_limit_dependencies()],

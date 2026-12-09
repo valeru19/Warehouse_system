@@ -12,7 +12,12 @@
 - ``expire_on_commit=False`` — после ``commit()`` объекты ORM не «забывают» атрибуты
   в текущей сессии (удобнее в API-ответах в том же запросе).
 """
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from app.core.config import Settings
 

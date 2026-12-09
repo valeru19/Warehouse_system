@@ -7,7 +7,6 @@
 import logging
 from typing import Literal
 
-
 LEVELS: dict[str, int] = {
     "critical": logging.CRITICAL,
     "error": logging.ERROR,
