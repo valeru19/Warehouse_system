@@ -18,7 +18,6 @@ from app.api.deps import get_auth_service, http_exc_from_value_error, rate_limit
 from app.api.dto.auth import RegisterRequest, TokenResponse
 from app.api.services.auth_service import AuthService
 
-
 router = APIRouter(dependencies=rate_limit_dependencies())
 
 

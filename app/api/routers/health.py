@@ -9,8 +9,8 @@ Liveness-проверка: выполняется **лёгкий SQL** чере�
 from dishka.integrations.fastapi import DishkaRoute, FromDishka
 from fastapi import APIRouter
 
-from app.api.services.health_service import HealthService
 from app.api.dto.health import HealthResponse
+from app.api.services.health_service import HealthService
 
 router = APIRouter(route_class=DishkaRoute)
 

@@ -1,10 +1,11 @@
 """Склады (таблица ``warehouses``): простой CRUD; остатки по складу см. ``StockService``."""
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.dto.warehouse import WarehouseCreate, WarehouseUpdate
 from app.core.exceptions import NotFoundException
 from app.models.warehouse import Warehouse
 from app.repositories.warehouse_repository import WarehouseRepository
-from app.api.dto.warehouse import WarehouseCreate, WarehouseUpdate
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class WarehouseService:

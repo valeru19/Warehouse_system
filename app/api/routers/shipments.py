@@ -19,7 +19,6 @@ from app.api.deps import (
     rate_limit_dependencies,
     require_reader,
 )
-from app.core.exceptions import NotFoundException
 from app.api.dto.shipment import (
     ShipmentCreate,
     ShipmentDetailResponse,
@@ -28,7 +27,7 @@ from app.api.dto.shipment import (
     ShipmentUpdate,
 )
 from app.api.services.shipment_service import ShipmentService
-
+from app.core.exceptions import NotFoundException
 
 router = APIRouter(
     dependencies=[Depends(require_reader), *rate_limit_dependencies()],

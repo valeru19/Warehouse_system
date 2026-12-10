@@ -1,10 +1,11 @@
 """Справочник категорий товаров (``product_categories``); уникальность имени на уровне сервиса."""
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.dto.category import ProductCategoryCreate, ProductCategoryUpdate
 from app.core.exceptions import NotFoundException
 from app.models.product_category import ProductCategory
 from app.repositories.product_category_repository import ProductCategoryRepository
-from app.api.dto.category import ProductCategoryCreate, ProductCategoryUpdate
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class CategoryService:

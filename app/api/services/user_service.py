@@ -1,11 +1,12 @@
 """Профили пользователей: чтение по id и страница списка (доступ ограничен ролью в роутере)."""
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.api.dto.user import MePatchRequest
 from app.core.exceptions import NotFoundException
 from app.core.security import hash_password, verify_password
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class UserService:

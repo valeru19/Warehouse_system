@@ -17,7 +17,6 @@ from app.api.deps import CurrentUser, get_report_service, rate_limit_dependencie
 from app.api.dto.reports import LowStockAlert, StockLogPageResponse, StockSummaryRow
 from app.api.services.report_service import ReportService
 
-
 router = APIRouter(
     dependencies=[Depends(require_reader), *rate_limit_dependencies()],
 )

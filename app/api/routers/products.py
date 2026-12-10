@@ -25,12 +25,11 @@ from app.api.deps import (
     rate_limit_dependencies,
     require_reader,
 )
-from app.core.exceptions import NotFoundException
 from app.api.dto.product import ProductCreate, ProductResponse, ProductUpdate
 from app.api.dto.reports import LowStockAlert
 from app.api.services.product_service import ProductService
 from app.api.services.report_service import ReportService
-
+from app.core.exceptions import NotFoundException
 
 router = APIRouter(
     dependencies=[Depends(require_reader), *rate_limit_dependencies()],
